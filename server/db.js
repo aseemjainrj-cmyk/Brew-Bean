@@ -5,7 +5,5 @@ export const config = {
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
+  ...(process.env.DB_SSL === 'true' && { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }),
 }
-
-// Connection pool: reuses connections instead of opening one per request.
-export const db = mysql.createPool({ ...config, database: process.env.DB_NAME, decimalNumbers: true })
