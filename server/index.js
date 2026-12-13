@@ -136,4 +136,4 @@ app.use((err, req, res, next) => {
   fail(res, 500, 'Server error. Check the server terminal.')
 })
 
-app.listen(5000, () => console.log('API on http://localhost:5000'))
+export default app
