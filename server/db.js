@@ -1,0 +1,11 @@
+import mysql from 'mysql2/promise'
+
+export const config = {
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+}
+
+// Connection pool: reuses connections instead of opening one per request.
+export const db = mysql.createPool({ ...config, database: process.env.DB_NAME, decimalNumbers: true })

@@ -1,0 +1,7 @@
+{
+  "name": "brew-and-bean-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "setup": "node --env-file=.env setup.js", "start": "node --env-file=.env index.js" },
+  "dependencies": { "bcryptjs": "^2.4.3", "express": "^5.1.0", "jsonwebtoken": "^9.0.2", "mysql2": "^3.11.0" }
+}
